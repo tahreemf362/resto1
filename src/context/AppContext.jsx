@@ -7,36 +7,44 @@ const AppDispatchContext = createContext()
 
 
 const initialState = {
-dishes: DISHES,
-filtered: DISHES,
-cart: []
+	dishes: DISHES,
+	filtered: DISHES,
+	cart: [],
+	deliveryType: 'pickup', // default to pickup
+	orders: [], // store all orders
 }
 
 
-function reducer(state, action){
-switch(action.type){
-case 'FILTER':{
-const { category, q, sort } = action.payload
-let list = [...state.dishes]
-if(category && category !== 'All') list = list.filter(d => d.category === category)
-if(q) list = list.filter(d => d.title.toLowerCase().includes(q.toLowerCase()))
-if(sort === 'price-asc') list.sort((a,b)=>a.price-b.price)
-if(sort === 'price-desc') list.sort((a,b)=>b.price-a.price)
-return {...state, filtered: list}
-}
-case 'ADD_TO_CART':{
-const item = action.payload
-return {...state, cart: [...state.cart, item]}
-}
-case 'REMOVE_FROM_CART': {
-	const idx = action.payload;
-	return { ...state, cart: state.cart.filter((_, i) => i !== idx) };
-}
-case 'CLEAR_CART':
-	return {...state, cart: []}
-default:
-return state
-}
+function reducer(state, action) {
+	switch (action.type) {
+		case 'FILTER': {
+			const { category, q, sort } = action.payload;
+			let list = [...state.dishes];
+			if (category && category !== 'All') list = list.filter(d => d.category === category);
+			if (q) list = list.filter(d => d.title.toLowerCase().includes(q.toLowerCase()));
+			if (sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+			if (sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+			return { ...state, filtered: list };
+		}
+		case 'ADD_TO_CART': {
+			const item = action.payload;
+			return { ...state, cart: [...state.cart, item] };
+		}
+		case 'REMOVE_FROM_CART': {
+			const idx = action.payload;
+			return { ...state, cart: state.cart.filter((_, i) => i !== idx) };
+		}
+		case 'CLEAR_CART':
+			return { ...state, cart: [] };
+			case 'SET_DELIVERY_TYPE': {
+				return { ...state, deliveryType: action.payload };
+			}
+			case 'ADD_ORDER': {
+				return { ...state, orders: [...state.orders, action.payload] };
+			}
+		default:
+			return state;
+	}
 }
 
 

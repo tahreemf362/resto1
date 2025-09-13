@@ -3,7 +3,8 @@
 	.menu-page .force-dishcard-mobile *,
 	.menu-page .force-dishcard-mobile *:not([style*="color"]),
 	.menu-page .force-dishcard-mobile *:not([class*="text-"]) {
-		color: #FFD600 !important;
+		color: #000 !important;
+		background: #fff !important;
 	}
 }
 @media (min-width: 768px) {

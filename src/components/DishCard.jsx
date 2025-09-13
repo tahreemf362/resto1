@@ -5,21 +5,14 @@ export default function DishCard({ dish, onAdd }) {
   const cardRef = useRef(null)
 
   useEffect(() => {
-    if (
-      typeof window !== 'undefined' &&
-      window.innerWidth <= 767 &&
-      document.body.classList.contains('menu-page')
-    ) {
-      if (cardRef.current) {
-        // Apply mobile styles
-        cardRef.current.style.backgroundColor = '#fff'
-        cardRef.current.style.color = '#000'
-        cardRef.current.querySelectorAll('*').forEach(el => {
-          el.style.color = '#000'
-        })
-      }
+    if (cardRef.current) {
+      cardRef.current.style.backgroundColor = '#fff';
+      cardRef.current.style.color = '#000';
+      cardRef.current.querySelectorAll('*').forEach(el => {
+        el.style.color = '#000';
+      });
     }
-  }, [])
+  }, []);
 
   return (
     <motion.article
@@ -29,8 +22,8 @@ export default function DishCard({ dish, onAdd }) {
       viewport={{ once: true }}
       whileHover={{ scale: 1.02 }}
       transition={{ duration: 0.35 }}
-      className="bg-white rounded-xl overflow-hidden card-shadow card-hover flex flex-col h-full text-center font-[Poppins],cursive items-center justify-center force-dishcard-mobile"
-      style={{ width: '100%', height: '100%' }}
+  className="bg-white rounded-xl overflow-hidden card-shadow card-hover flex flex-col h-full text-center font-[Poppins],cursive items-center justify-center force-dishcard-mobile"
+  style={{ width: '100%', height: '100%', backgroundColor: '#fff', color: '#000' }}
     >
       {/* Image */}
       <div
@@ -52,6 +45,7 @@ export default function DishCard({ dish, onAdd }) {
           style={{
             fontSize: '1rem',
             margin: 0,
+            color: '#000',
           }}
         >
           {dish.title}
@@ -59,21 +53,21 @@ export default function DishCard({ dish, onAdd }) {
 
         <p
           className="text-xs line-clamp-1 text-center font-[Poppins],cursive"
-          style={{ margin: 0 }}
+          style={{ margin: 0, color: '#000' }}
         >
           {dish.desc}
         </p>
 
         <div
           className="text-base font-bold text-center font-[Poppins],cursive"
-          style={{ margin: 0 }}
+          style={{ margin: 0, color: '#000' }}
         >
           PKR {dish.price.toFixed(0)}
         </div>
 
         <div
           className="text-xs text-center font-[Poppins],cursive"
-          style={{ margin: 0 }}
+          style={{ margin: 0, color: '#000' }}
         >
           ⭐ {dish.rating}
         </div>
